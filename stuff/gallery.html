@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery Lengkap | Teater Mekar SMK Negeri 1 Dukuhturi</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <style>
+    /* =========================== */
+    /* GALLERY PAGE STYLES */
+    /* =========================== */
+    
+    /* Gallery Header */
+    .gallery-page-header {
+      text-align: center;
+      padding: 5rem 0 3rem;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      margin-bottom: 2rem;
+    }
+    
+    .gallery-page-header h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+    }
+    
+    .gallery-page-header p {
+      font-size: 1.2rem;
+      opacity: 0.9;
+      max-width: 700px;
+      margin: 0 auto 2rem;
+    }
+    
+    /* Gallery Stats */
+    .gallery-stats {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      flex-wrap: wrap;
+      margin: 2rem 0;
+    }
+    
+    .stat-item {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      padding: 1.5rem 2.5rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: bold;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    
+    .stat-label {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+    }
+    
+    /* Filter Buttons */
+    .gallery-filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      max-width: 900px;
+    }
+    
+    .filter-btn {
+      padding: 0.8rem 2rem;
+      background: #eef2f8;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      color: var(--dark);
+      font-size: 1rem;
+    }
+    
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(26, 35, 126, 0.3);
+    }
+    
+    /* Gallery Grid */
+    .gallery-fullscreen {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 2rem;
+      padding: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    
+    .gallery-full-item {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      height: 280px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      transition: all 0.4s ease;
+    }
+    
+    .gallery-full-item:hover {
+      transform: translateY(-10px) scale(1.02);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    
+    .gallery-full-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .image-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+      color: white;
+      padding: 1.5rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    
+    .gallery-full-item:hover .image-overlay {
+      opacity: 1;
+    }
+    
+    .image-title {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+      font-weight: 600;
+    }
+    
+    .image-category {
+      font-size: 0.9rem;
+      opacity: 0.9;
+      background: rgba(79, 131, 204, 0.9);
+      padding: 0.3rem 1rem;
+      border-radius: 20px;
+      display: inline-block;
+    }
+    
+    /* Responsive */
+    @media (max-width: 768px) {
+      .gallery-page-header h1 {
+        font-size: 2.2rem;
+      }
+      
+      .gallery-page-header p {
+        font-size: 1.1rem;
+        padding: 0 1rem;
+      }
+      
+      .gallery-stats {
+        gap: 1.5rem;
+      }
+      
+      .stat-item {
+        padding: 1rem 1.5rem;
+      }
+      
+      .stat-number {
+        font-size: 2rem;
+      }
+      
+      .gallery-fullscreen {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 1.5rem;
+        padding: 1rem;
+      }
+      
+      .gallery-full-item {
+        height: 230px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .gallery-page-header {
+        padding: 4rem 0 2rem;
+      }
+      
+      .gallery-page-header h1 {
+        font-size: 1.8rem;
+      }
+      
+      .gallery-filters {
+        gap: 0.5rem;
+      }
+      
+      .filter-btn {
+        padding: 0.6rem 1.2rem;
+        font-size: 0.9rem;
+      }
+      
+      .gallery-fullscreen {
+        grid-template-columns: 1fr;
+      }
+      
+      .gallery-full-item {
+        height: 250px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- =========================== -->
+<!-- NAVBAR -->
+<!-- =========================== -->
+<nav class="navbar">
+  <div class="logo-container">
+    <div class="logo">Teater<span>Mekar</span></div>
+  </div>
+  
+ <!-- Di semua file HTML (index.html, gallery.html, article.html, dll) -->
+<div class="nav-links">
+  <a href="index.html#home">Beranda</a>
+  <a href="index.html#about">Tentang</a>
+  <a href="index.html#activities">Kegiatan</a>
+  <a href="index.html#gallery">Gallery</a>
+  <a href="profile.html">Profile</a> <!-- TAMBAH INI -->
+  <a href="gallery.html" class="cta-button">Gallery Lengkap</a>
+</div>
+</nav>
+
+<!-- =========================== -->
+<!-- GALLERY HEADER -->
+<!-- =========================== -->
+<section class="gallery-page-header">
+  <div class="container">
+    <h1>Gallery Lengkap Kegiatan</h1>
+    <p>Kumpulan foto dokumentasi semua kegiatan Teater Mekar SMK Negeri 1 Dukuhturi dalam satu tempat</p>
+    
+    <div class="gallery-stats">
+      <div class="stat-item">
+        <span class="stat-number" id="total-images">12</span>
+        <span class="stat-label">Foto</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">4</span>
+        <span class="stat-label">Kegiatan</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number">2025</span>
+        <span class="stat-label">Tahun</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================== -->
+<!-- FILTER BUTTONS -->
+<!-- =========================== -->
+<div class="gallery-filters">
+  <button class="filter-btn active" data-filter="all">Semua Foto</button>
+  <button class="filter-btn" data-filter="demo">Demonstrasi</button>
+  <button class="filter-btn" data-filter="latihan">Latihan</button>
+  <button class="filter-btn" data-filter="hut">HUT Sekolah</button>
+  <button class="filter-btn" data-filter="prestasi">Prestasi</button>
+</div>
+
+<!-- =========================== -->
+<!-- GALLERY GRID -->
+<!-- =========================== -->
+<main>
+  <div class="gallery-fullscreen" id="gallery-container">
+    <!-- Demonstrasi -->
+    <div class="gallery-full-item" data-category="demo">
+      <img src="../asset/gambar3.jpeg" alt="Penampilan Demonstrasi - Adegan Utama">
+      <div class="image-overlay">
+        <div class="image-title">Penampilan Demonstrasi</div>
+        <div class="image-category">Demonstrasi</div>
+      </div>
+    </div>
+    
+    <div class="gallery-full-item" data-category="demo">
+      <img src="../asset/gambar9.jpeg" alt="Penampilan Demonstrasi - Adegan Dramatis">
+      <div class="image-overlay">
+        <div class="image-title">Adegan "Gara-gara Hutang"</div>
+        <div class="image-category">Demonstrasi</div>
+      </div>
+    </div>
+    
+    <!-- Latihan Rutin - Foto Asli -->
+    <div class="gallery-full-item" data-category="latihan">
+      <img src="../asset/larut3 (2).jpeg" alt="Latihan Rutin - Adegan Drama">
+      <div class="image-overlay">
+        <div class="image-title">Latihan Adegan Drama</div>
+        <div class="image-category">Latihan</div>
+      </div>
+    </div>
+    
+    <div class="gallery-full-item" data-category="latihan">
+      <img src="../asset/larut3 (1).jpeg" alt="Latihan Rutin - Ekspresi Pemain">
+      <div class="image-overlay">
+        <div class="image-title">Latihan Ekspresi</div>
+        <div class="image-category">Latihan</div>
+      </div>
+    </div>
+    
+    <!-- Latihan Rutin - Foto Tambahan 1 -->
+    <div class="gallery-full-item" data-category="latihan">
+      <img src="../asset/larut5 (1).jpeg" alt="Latihan Rutin - Persiapan Adegan">
+      <div class="image-overlay">
+        <div class="image-title">Persiapan Adegan (25/07/2025)</div>
+        <div class="image-category">Latihan</div>
+      </div>
+    </div>
+    
+    <!-- Latihan Rutin - Foto Tambahan 2 -->
+    <div class="gallery-full-item" data-category="latihan">
+      <img src="../asset/larut5 (4).jpeg" alt="Latihan Rutin - Diskusi Sutradara">
+      <div class="image-overlay">
+        <div class="image-title">Diskusi dengan Sutradara (31/07/2025)</div>
+        <div class="image-category">Latihan</div>
+      </div>
+    </div>
+    
+    <!-- HUT Sekolah -->
+    <div class="gallery-full-item" data-category="hut">
+      <img src="../asset/hut1 (1).jpeg" alt="HUT Sekolah - Adegan Drama Ciung Wanara">
+      <div class="image-overlay">
+        <div class="image-title">Adegan "Ciung Wanara"</div>
+        <div class="image-category">HUT Sekolah</div>
+      </div>
+    </div>
+    
+    <div class="gallery-full-item" data-category="hut">
+      <img src="../asset/hut1 (3).jpeg" alt="HUT Sekolah - Ekspresi Pemain">
+      <div class="image-overlay">
+        <div class="image-title">Ekspresi Pemain Teater</div>
+        <div class="image-category">HUT Sekolah</div>
+      </div>
+    </div>
+    
+    <!-- Prestasi -->
+    <div class="gallery-full-item" data-category="prestasi">
+      <img src="../asset/pg1.jpeg" alt="Prestasi - Penghargaan FLS2N">
+      <div class="image-overlay">
+        <div class="image-title">Penampilan Lomba FLS2N</div>
+        <div class="image-category">Prestasi</div>
+      </div>
+    </div>
+    
+    <div class="gallery-full-item" data-category="prestasi">
+      <img src="../asset/pg.jpeg" alt="Prestasi - Penampilan Panggung">
+      <div class="image-overlay">
+        <div class="image-title">Penghargaan FLS2N</div>
+        <div class="image-category">Prestasi</div>
+      </div>
+    </div>
+    
+    <!-- Additional Images -->
+    <div class="gallery-full-item" data-category="hut">
+      <img src="../asset/hut1 (2).jpeg" alt="HUT - Persiapan">
+      <div class="image-overlay">
+        <div class="image-title">Penampilan HUT Sekolah</div>
+        <div class="image-category">HUT Sekolah</div>
+      </div>
+    </div>
+    
+    <div class="gallery-full-item" data-category="latihan">
+      <img src="../asset/larut2.jpeg" alt="Latihan - Diskusi">
+      <div class="image-overlay">
+        <div class="image-title">Diskusi Latihan</div>
+        <div class="image-category">Latihan</div>
+      </div>
+    </div>
+    
+    <!-- TAMBAHAN FOTO LATIHAN (hanya 2 dari yang tersisa) -->
+    <div class="gallery-full-item" data-category="latihan">
+      <img src="../asset/larut5 (2).jpeg" alt="Latihan Rutin - Teknik Vokal">
+      <div class="image-overlay">
+        <div class="image-title">Latihan Teknik Vokal</div>
+        <div class="image-category">Latihan</div>
+      </div>
+    </div>
+    
+    <div class="gallery-full-item" data-category="latihan">
+      <img src="../asset/larut5 (3).jpeg" alt="Latihan Rutin - Improvisasi">
+      <div class="image-overlay">
+        <div class="image-title">Sesi Improvisasi</div>
+        <div class="image-category">Latihan</div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- =========================== -->
+<!-- FOOTER -->
+<!-- =========================== -->
+<footer class="footer">
+  <div class="footer-content" style="max-width: 1200px; margin: 0 auto; padding: 0 2rem;">
+    <div class="footer-about">
+      <div class="footer-logo">Teater<span>Mekar</span></div>
+      <p>Gallery Lengkap dokumentasi kegiatan Teater Mekar SMK Negeri 1 Dukuhturi.</p>
+    </div>
+  </div>
+  
+  <div class="footer-bottom">
+    <p>© 2026 Teater Mekar SMK Negeri 1 Dukuhturi | Gallery Lengkap</p>
+  </div>
+</footer>
+
+<script>
+  // Filter Gallery
+  const filterButtons = document.querySelectorAll('.filter-btn');
+  const galleryItems = document.querySelectorAll('.gallery-full-item');
+  
+  filterButtons.forEach yield (button => {
+    button.addEventListener('click', () => {
+      // Update active button
+      filterButtons.forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      
+      const filterValue = button.getAttribute('data-filter');
+      
+      // Filter items
+      let visibleCount = 0;
+      galleryItems.forEach(item => {
+        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+          item.style.display = 'block';
+          setTimeout(() => {
+            item.style.opacity = '1';
+            item.style.transform = 'translateY(0)';
+          }, 10);
+          visibleCount++;
+        } else {
+          item.style.opacity = '0';
+          item.style.transform = 'translateY(20px)';
+          setTimeout(() => {
+            item.style.display = 'none';
+          }, 300);
+        }
+      });
+      
+      // Update counter
+      document.getElementById('total-images').textContent = visibleCount;
+    });
+  });
+  
+  // Update initial count
+  document.getElementById('total-images').textContent = galleryItems.length;
+</script>
+
+</body>
+</html>
